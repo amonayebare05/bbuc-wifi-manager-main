@@ -1,0 +1,302 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BBUC WiFi Network Management System - Dark Network Monitoring Theme */
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 174 72% 46%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 222 47% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 47% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 174 72% 46%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 47% 16%;
+    --input: 222 47% 14%;
+    --ring: 174 72% 46%;
+
+    --radius: 0.75rem;
+
+    /* Custom Network Status Colors */
+    --status-online: 142 76% 46%;
+    --status-offline: 0 0% 45%;
+    --status-blocked: 0 72% 51%;
+    --status-warning: 38 92% 50%;
+    --status-info: 217 91% 60%;
+
+    /* Glassmorphism */
+    --glass-bg: 222 47% 10% / 0.8;
+    --glass-border: 222 47% 20% / 0.5;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(174 72% 46%), hsl(199 89% 48%));
+    --gradient-dark: linear-gradient(180deg, hsl(222 47% 8%), hsl(222 47% 4%));
+    --gradient-card: linear-gradient(145deg, hsl(222 47% 10%), hsl(222 47% 6%));
+
+    /* Shadows */
+    --shadow-glow: 0 0 20px hsl(174 72% 46% / 0.3);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.4);
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 174 72% 46%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 47% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 47% 14%;
+    --sidebar-ring: 174 72% 46%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  /* Glass Card Effect */
+  .glass-card {
+    background: linear-gradient(145deg, hsl(222 47% 10% / 0.9), hsl(222 47% 6% / 0.9));
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Status Indicators */
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .status-online {
+    background: hsl(var(--status-online));
+    box-shadow: 0 0 8px hsl(var(--status-online) / 0.6);
+  }
+
+  .status-offline {
+    background: hsl(var(--status-offline));
+    animation: none;
+  }
+
+  .status-blocked {
+    background: hsl(var(--status-blocked));
+    box-shadow: 0 0 8px hsl(var(--status-blocked) / 0.6);
+  }
+
+  .status-warning {
+    background: hsl(var(--status-warning));
+    box-shadow: 0 0 8px hsl(var(--status-warning) / 0.6);
+  }
+
+  /* Stat Card Styling */
+  .stat-card {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+  }
+
+  .stat-card:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  /* Data Table Styling */
+  .data-table {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .data-table thead {
+    background: hsl(var(--muted));
+  }
+
+  .data-table tbody tr {
+    border-bottom: 1px solid hsl(var(--border));
+    transition: background 0.2s ease;
+  }
+
+  .data-table tbody tr:hover {
+    background: hsl(var(--muted) / 0.5);
+  }
+
+  /* Action Buttons */
+  .action-btn {
+    padding: 6px 12px;
+    border-radius: calc(var(--radius) - 4px);
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .action-btn-primary {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .action-btn-primary:hover {
+    background: hsl(174 72% 40%);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .action-btn-danger {
+    background: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+  }
+
+  .action-btn-danger:hover {
+    background: hsl(0 72% 45%);
+  }
+
+  .action-btn-secondary {
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+  }
+
+  .action-btn-secondary:hover {
+    background: hsl(222 47% 16%);
+  }
+
+  /* Network Signal Animation */
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes signal-wave {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+  .signal-wave {
+    position: relative;
+  }
+
+  .signal-wave::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid hsl(var(--primary));
+    animation: signal-wave 2s infinite;
+  }
+
+  /* Auth Card */
+  .auth-card {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Navigation Active State */
+  .nav-active {
+    background: hsl(var(--primary) / 0.15);
+    border-left: 3px solid hsl(var(--primary));
+    color: hsl(var(--primary));
+  }
+
+  /* Chart Container */
+  .chart-container {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  /* Badge Variants */
+  .badge-online {
+    background: hsl(var(--status-online) / 0.15);
+    color: hsl(var(--status-online));
+    border: 1px solid hsl(var(--status-online) / 0.3);
+  }
+
+  .badge-offline {
+    background: hsl(var(--status-offline) / 0.15);
+    color: hsl(var(--status-offline));
+    border: 1px solid hsl(var(--status-offline) / 0.3);
+  }
+
+  .badge-blocked {
+    background: hsl(var(--status-blocked) / 0.15);
+    color: hsl(var(--status-blocked));
+    border: 1px solid hsl(var(--status-blocked) / 0.3);
+  }
+
+  .badge-warning {
+    background: hsl(var(--status-warning) / 0.15);
+    color: hsl(var(--status-warning));
+    border: 1px solid hsl(var(--status-warning) / 0.3);
+  }
+}
